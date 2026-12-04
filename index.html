@@ -3,36 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Alpaca Image Generator – mix and match styles and download your alpaca." />
     <link rel="stylesheet" href="style.css" />
-    <title>alpaca_image</title>
+    <title>Alpaca Image Generator</title>
   </head>
   <body>
-    <h1>Alpaca Image Generator</h1>
+    <header>
+      <h1>Alpaca <span>Image</span> Generator</h1>
+      <p>Mix &amp; match styles, then download your alpaca.</p>
+    </header>
 
-    <div class="image_container">
-      <img class="d_ears" src="assets/alpaca/ears/default.png" alt="d_ears" />
-      <img class="d_eyes" src="assets/alpaca/eyes/default.png" />
-      <img class="d_hair" src="assets/alpaca/hair/default.png" />
-      <img class="d_leg" src="assets/alpaca/leg/default.png" alt="" />
-      <img class="d_mouth" src="assets/alpaca/mouth/default.png" alt="" />
-      <img class="d_neck" src="assets/alpaca/neck/default.png" alt="" />
-      <img src="assets/alpaca/nose.png" alt="" />
-    </div>
+    <main class="app">
+      <section class="preview" aria-label="Preview">
+        <div class="stage" id="stage">
+          <div class="alpaca" id="alpaca" role="img" aria-label="Your alpaca"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--accent" id="random">🎲 Random</button>
+          <button type="button" class="btn" id="reset">Reset</button>
+          <button type="button" class="btn btn--dark" id="download">⬇ Download PNG</button>
+        </div>
+      </section>
 
-    <div>
-      <h2>Categories</h2>
-      <button>background</button>
-      <button>accessories</button>
-      <button>ears</button>
-      <button>eyes</button>
-      <button>hair</button>
-      <button>leg</button>
-      <button>mouth</button>
-      <button>neck</button>
-    </div>
+      <section class="controls" aria-label="Customize your alpaca">
+        <h2>Categories</h2>
+        <div class="chips" id="categories"></div>
 
-    <div>
-      <h2>Style</h2>
-    </div>
+        <h2 id="style-title">Style</h2>
+        <div class="chips" id="styles"></div>
+      </section>
+    </main>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+    <script src="script.js" defer></script>
   </body>
 </html>
